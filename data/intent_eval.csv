@@ -1,0 +1,101 @@
+﻿query,expected_intent,expected_slots,expected_missing_slots,expected_need_clarify,expected_next_node,is_no_answer,category,note
+你好,chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+"嗨,在吗",chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+谢谢你,chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+好的谢谢,chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+再见啦,chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+拜拜,chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+辛苦了,chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+嗯嗯好的,chitchat,{},[],false,chitchat,false,pure_chitchat,"纯寒暄,无业务请求"
+帮我写一首诗,out_of_scope,{},[],false,out_of_scope,true,pure_out_of_scope,"纯领域外,未命中 business_signals"
+今天股票还能买吗,out_of_scope,{},[],false,out_of_scope,true,pure_out_of_scope,"纯领域外,未命中 business_signals"
+北京明天会下雨吗,out_of_scope,{},[],false,out_of_scope,true,pure_out_of_scope,"纯领域外,未命中 business_signals"
+给我讲个历史故事,out_of_scope,{},[],false,out_of_scope,true,pure_out_of_scope,"纯领域外,未命中 business_signals"
+帮我翻译这段英文,out_of_scope,{},[],false,out_of_scope,true,pure_out_of_scope,"纯领域外,未命中 business_signals"
+晚上吃什么比较好,out_of_scope,{},[],false,out_of_scope,true,pure_out_of_scope,"纯领域外,未命中 business_signals"
+"你好,帮我看看15万左右的家用SUV",recommend,"{""budget_max"":150000,""usage"":""家用"",""car_type"":""SUV""}",[],false,recommend,false,chitchat_plus_business,"寒暄+业务,业务优先"
+"谢谢,顺便对比第一辆和第二辆",compare,"{""car_ref_1"":""第一辆"",""car_ref_2"":""第二辆""}",[],false,compare,false,chitchat_plus_business,"寒暄+业务,业务优先"
+"嗨,我想约周六上午看第二辆",tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""第二辆"",""car_id"":""car_002"",""appointment_time"":""周六上午""}",[],false,tool,false,chitchat_plus_business,"寒暄+工具动作,工具优先"
+"辛苦了,过户到底要带哪些证件",knowledge,"{""knowledge_topic"":""过户证件""}",[],false,rag,false,chitchat_plus_business,"寒暄+知识问答,业务优先"
+"你好啊,这辆车还有质保吗",detail,"{""car_ref"":""这辆车"",""current_car_id"":""car_101""}",[],false,detail,false,chitchat_plus_business,"寒暄+详情,业务优先"
+"感谢,帮我找个10万以内练手车",recommend,"{""budget_max"":100000,""usage"":""练手""}",[],false,recommend,false,chitchat_plus_business,"寒暄+推荐,业务优先"
+"好的,帮我预约明天下午看这辆",tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""这辆"",""car_id"":""car_103"",""appointment_time"":""明天下午""}",[],false,tool,false,chitchat_plus_business,"寒暄+工具动作,业务优先"
+"拜托啦,迈腾和雅阁哪个更适合家用",compare,"{""car_ref_1"":""迈腾"",""car_ref_2"":""雅阁"",""usage"":""家用""}",[],false,compare,false,chitchat_plus_business,"寒暄+对比,业务优先"
+"谢谢啦,这车能买吗",detail,"{""car_ref"":""这车"",""current_car_id"":""car_104""}",[],false,react,false,chitchat_plus_business,"寒暄+决策详情,业务优先"
+"哈喽,新能源二手车电池怎么看",knowledge,"{""knowledge_topic"":""新能源电池检测""}",[],false,rag,false,chitchat_plus_business,"寒暄+知识问答,业务优先"
+"帮我推荐一辆SUV,再讲个笑话",recommend,"{""car_type"":""SUV""}","[""budget_max""]",true,clarify,false,out_of_scope_plus_business,"无关+业务,推荐优先且缺预算澄清"
+"过户要什么证件,顺便写首诗",knowledge,"{""knowledge_topic"":""过户证件""}",[],false,rag,false,out_of_scope_plus_business,"无关+业务,知识问答优先"
+"对比一下思域和卡罗拉,再说说今天股票",compare,"{""car_ref_1"":""思域"",""car_ref_2"":""卡罗拉""}",[],false,compare,false,out_of_scope_plus_business,"无关+业务,对比优先"
+"我想周日看第二辆,另外帮我报个天气",tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""第二辆"",""car_id"":""car_002"",""appointment_time"":""周日""}",[],false,tool,false,out_of_scope_plus_business,"无关+业务,工具调用优先"
+15万左右家用SUV有啥靠谱的,recommend,"{""budget_max"":150000,""usage"":""家用"",""car_type"":""SUV""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+"我通勤用,预算8万,想要省油轿车",recommend,"{""budget_max"":80000,""usage"":""通勤"",""car_type"":""轿车""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+20万以内想看丰田混动SUV,recommend,"{""budget_max"":200000,""brand"":""丰田"",""fuel_type"":""混动"",""car_type"":""SUV""}",[],false,recommend,false,recommend_full_slots,品牌/能源/车型明确
+给我找个12万以内的家用MPV,recommend,"{""budget_max"":120000,""usage"":""家用"",""car_type"":""MPV""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+想买个10万左右练手的小轿车,recommend,"{""budget_max"":100000,""usage"":""练手"",""car_type"":""轿车""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+"18万以内,商务用,最好大众",recommend,"{""budget_max"":180000,""usage"":""商务"",""brand"":""大众""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+"预算25万,想看纯电SUV",recommend,"{""budget_max"":250000,""fuel_type"":""纯电"",""car_type"":""SUV""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+"6万以内代步车,公里数别太高",recommend,"{""budget_max"":60000,""usage"":""通勤"",""mileage_max"":80000}",[],false,recommend,false,recommend_full_slots,预算/用途/里程明确
+"14万家里用,想要本田SUV",recommend,"{""budget_max"":140000,""usage"":""家用"",""brand"":""本田"",""car_type"":""SUV""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+"9万左右,女朋友开,要自动挡小车",recommend,"{""budget_max"":90000,""usage"":""通勤"",""car_type"":""轿车""}",[],false,recommend,false,recommend_full_slots,recommend 槽位完整
+帮我推荐辆家用SUV,recommend,"{""usage"":""家用"",""car_type"":""SUV""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,"recommend 缺 budget_max,不是 unknown"
+想找个省油的通勤车,recommend,"{""usage"":""通勤""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+有没有适合新手练手的车,recommend,"{""usage"":""练手""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+"给家里老人开,推荐个舒服点的",recommend,"{""usage"":""家用""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+我想看本田的二手车,recommend,"{""brand"":""本田""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+推荐一辆空间大的MPV吧,recommend,"{""car_type"":""MPV""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+"想买新能源,你帮我挑挑",recommend,"{""fuel_type"":""纯电""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+有啥适合跑长途的车,recommend,"{""usage"":""长途""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+帮我看看大众有没有合适的,recommend,"{""brand"":""大众""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+想找个保值一点的SUV,recommend,"{""car_type"":""SUV""}","[""budget_max""]",true,clarify,false,recommend_missing_slots,recommend 缺 budget_max
+第一款配置说一下,detail,"{""car_ref"":""第一款"",""current_car_id"":""car_001""}",[],false,detail,false,detail_normal,"有 current_car_id,普通详情"
+第二辆车况怎么样,detail,"{""car_ref"":""第二辆"",""current_car_id"":""car_002""}",[],false,detail,false,detail_normal,"有 current_car_id,普通详情"
+这辆跑了多少公里,detail,"{""car_ref"":""这辆"",""current_car_id"":""car_003""}",[],false,detail,false,detail_normal,有上下文 current_car_id
+那台有没有事故记录,detail,"{""car_ref"":""那台"",""current_car_id"":""car_004""}",[],false,detail,false,detail_normal,有上下文 current_car_id
+这车内饰磨损严重吗,detail,"{""car_ref"":""这车"",""current_car_id"":""car_005""}",[],false,detail,false,detail_normal,有上下文 current_car_id
+第三辆是哪一年的,detail,"{""car_ref"":""第三辆"",""current_car_id"":""car_006""}",[],false,detail,false,detail_normal,序号可解析 current_car_id
+这辆还有质保吗,detail,"{""car_ref"":""这辆"",""current_car_id"":""car_007""}",[],false,detail,false,detail_normal,"有 current_car_id,问质保"
+刚才那辆价格能聊吗,detail,"{""car_ref"":""刚才那辆"",""current_car_id"":""car_008""}",[],false,detail,false,detail_normal,有上下文 current_car_id
+这车值不值,detail,"{""car_ref"":""这车"",""current_car_id"":""car_101""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+第二辆能买吗,detail,"{""car_ref"":""第二辆"",""current_car_id"":""car_102""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+这价格会不会亏,detail,"{""car_ref"":""这价格"",""current_car_id"":""car_103""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+这辆适不适合我家用,detail,"{""car_ref"":""这辆"",""current_car_id"":""car_104"",""usage"":""家用""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+刚才那台风险大不大,detail,"{""car_ref"":""刚才那台"",""current_car_id"":""car_105""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+第一辆这个价划算吗,detail,"{""car_ref"":""第一辆"",""current_car_id"":""car_106""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+"这车后期维修贵不贵,还能买吗",detail,"{""car_ref"":""这车"",""current_car_id"":""car_107""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+第三款要不要直接定,detail,"{""car_ref"":""第三款"",""current_car_id"":""car_108""}",[],false,react,false,detail_decision,"决策类详情,is_complex 隐含"
+这台车值不值,detail,"{""car_ref"":""这台车"",""current_car_id"":null}","[""current_car_id""]",true,clarify,false,detail_missing_car,缺 current_car_id 必须澄清
+它能买吗,detail,"{""car_ref"":""它"",""current_car_id"":null}","[""current_car_id""]",true,clarify,false,detail_missing_car,缺 current_car_id 必须澄清
+这辆车况怎么样,detail,"{""car_ref"":""这辆"",""current_car_id"":null}","[""current_car_id""]",true,clarify,false,detail_missing_car,缺 current_car_id 必须澄清
+刚才那台还有质保吗,detail,"{""car_ref"":""刚才那台"",""current_car_id"":null}","[""current_car_id""]",true,clarify,false,detail_missing_car,缺 current_car_id 必须澄清
+这个价格亏不亏,detail,"{""car_ref"":""这个价格"",""current_car_id"":null}","[""current_car_id""]",true,clarify,false,detail_missing_car,缺 current_car_id 必须澄清
+二手车过户要什么证件,knowledge,"{""knowledge_topic"":""过户证件""}",[],false,rag,false,knowledge,二手车知识问答
+平台过户一般要多久,knowledge,"{""knowledge_topic"":""过户时长""}",[],false,rag,false,knowledge,二手车知识问答
+买二手车保险怎么处理,knowledge,"{""knowledge_topic"":""保险处理""}",[],false,rag,false,knowledge,二手车知识问答
+怎么看泡水车,knowledge,"{""knowledge_topic"":""泡水车识别""}",[],false,rag,false,knowledge,二手车知识问答
+新能源二手车电池健康度怎么看,knowledge,"{""knowledge_topic"":""电池健康度""}",[],false,rag,false,knowledge,二手车知识问答
+车辆质保过户后还算吗,knowledge,"{""knowledge_topic"":""质保政策""}",[],false,rag,false,knowledge,二手车知识问答
+二手车贷款流程麻烦吗,knowledge,"{""knowledge_topic"":""贷款流程""}",[],false,rag,false,knowledge,二手车知识问答
+检测报告里的火烧是什么意思,knowledge,"{""knowledge_topic"":""检测术语""}",[],false,rag,false,knowledge,二手车知识问答
+买车订金和定金有什么区别,knowledge,"{""knowledge_topic"":""订金定金区别""}",[],false,rag,false,knowledge,二手车知识问答
+二手车上牌还要交购置税吗,knowledge,"{""knowledge_topic"":""上牌购置税""}",[],false,rag,false,knowledge,二手车知识问答
+国五车现在还能迁入吗,knowledge,"{""knowledge_topic"":""迁入政策""}",[],false,rag,false,knowledge,二手车知识问答
+怎么看调表车,knowledge,"{""knowledge_topic"":""调表车识别""}",[],false,rag,false,knowledge,二手车知识问答
+对比思域和迈腾,compare,"{""car_ref_1"":""思域"",""car_ref_2"":""迈腾""}",[],false,compare,false,compare,"两个 car_ref,车辆对比"
+第一辆和第二辆哪个更值,compare,"{""car_ref_1"":""第一辆"",""car_ref_2"":""第二辆""}",[],false,compare,false,compare,"两个 car_ref,车辆对比"
+雅阁跟凯美瑞家用怎么选,compare,"{""car_ref_1"":""雅阁"",""car_ref_2"":""凯美瑞"",""usage"":""家用""}",[],false,compare,false,compare,"两个 car_ref,车辆对比"
+CR-V和RAV4哪个毛病少,compare,"{""car_ref_1"":""CR-V"",""car_ref_2"":""RAV4""}",[],false,compare,false,compare,"两个 car_ref,车辆对比"
+这两台车油耗差多少,compare,"{""car_ref_1"":""第一辆"",""car_ref_2"":""第二辆"",""compare_dimensions"":[""油耗""]}",[],false,compare,false,compare,"两个 car_ref,指定油耗维度"
+第二辆和第三辆配置谁高,compare,"{""car_ref_1"":""第二辆"",""car_ref_2"":""第三辆"",""compare_dimensions"":[""配置""]}",[],false,compare,false,compare,"两个 car_ref,指定配置维度"
+卡罗拉和轩逸哪个保值,compare,"{""car_ref_1"":""卡罗拉"",""car_ref_2"":""轩逸"",""compare_dimensions"":[""保值率""]}",[],false,compare,false,compare,"两个 car_ref,指定保值率"
+宝马3系和奥迪A4L后期谁省心,compare,"{""car_ref_1"":""宝马3系"",""car_ref_2"":""奥迪A4L""}",[],false,compare,false,compare,"两个 car_ref,车辆对比"
+帮我预约明天下午看第二辆,tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""第二辆"",""car_id"":""car_002"",""appointment_time"":""明天下午""}",[],false,tool,false,tool_call,明确预约工具动作且参数齐全
+周六上午我想看这辆车,tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""这辆车"",""car_id"":""car_201"",""appointment_time"":""周六上午""}",[],false,tool,false,tool_call,明确预约工具动作且参数齐全
+给我查一下这台还有没有库存,tool_call,"{""tool_name"":""check_inventory"",""car_ref"":""这台"",""car_id"":""car_202""}",[],false,tool,false,tool_call,明确查库存工具动作
+"这辆我想下单,手机号13800138000",tool_call,"{""tool_name"":""place_order"",""car_ref"":""这辆"",""car_id"":""car_203"",""contact_phone"":""13800138000""}",[],false,tool,false,tool_call,明确下单工具动作
+"取消订单order_778,我不买了",tool_call,"{""tool_name"":""refund_request"",""order_id"":""order_778"",""refund_reason"":""不买了""}",[],false,tool,false,tool_call,明确退款工具动作
+帮我预约看第二辆,tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""第二辆"",""car_id"":""car_002"",""appointment_time"":null}","[""appointment_time""]",true,clarify,false,tool_call_missing_params,工具缺 appointment_time 必须澄清
+我想约看这台,tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""这台"",""car_id"":""car_301"",""appointment_time"":null}","[""appointment_time""]",true,clarify,false,tool_call_missing_params,工具缺 appointment_time 必须澄清
+预约一下第三辆吧,tool_call,"{""tool_name"":""book_viewing"",""car_ref"":""第三辆"",""car_id"":""car_003"",""appointment_time"":null}","[""appointment_time""]",true,clarify,false,tool_call_missing_params,工具缺 appointment_time 必须澄清
+"15万SUV,过户麻烦吗",multi_intent,"{""sub_intents"":[""recommend"",""knowledge""],""budget_max"":150000,""car_type"":""SUV"",""knowledge_topic"":""过户流程""}",[],false,react,false,multi_intent,"多意图 recommend+knowledge,走 react"
+"帮我推荐车,顺便对比第一辆和第二辆",multi_intent,"{""sub_intents"":[""recommend"",""compare""],""car_ref_1"":""第一辆"",""car_ref_2"":""第二辆""}",[],false,react,false,multi_intent,"多意图 recommend+compare,走 react"
+"这车值不值,质保还有吗",multi_intent,"{""sub_intents"":[""detail"",""knowledge""],""car_ref"":""这车"",""current_car_id"":""car_401"",""knowledge_topic"":""质保""}",[],false,react,false,multi_intent,"多意图 detail+knowledge,走 react"

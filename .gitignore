@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs and runtime data
+logs/
+*.log
+
+# Build artifacts and test data
+output/
+uploaded_images/
+reports/
+
+# Test coverage
+.coverage
+htmlcov/
+coverage.xml
+
+# Local scripts
+scripts/*.bak
+
+# AI assistant tool configs (not part of the project)
+.agents/
+.claude/
+.codex/
+
+# Personal drafts and review notes (not for public repo)
+简历内容/
+我的checkpoint/
